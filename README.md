@@ -1,6 +1,6 @@
 # copilotline
 
-[![npm version](https://img.shields.io/npm/v/@arcasilesgroup/copilotline.svg)](https://www.npmjs.com/package/@arcasilesgroup/copilotline)
+[![npm version](https://img.shields.io/npm/v/@arcasiles/copilotline.svg)](https://www.npmjs.com/package/@arcasiles/copilotline)
 [![CI](https://github.com/arcasilesgroup/copilotline/actions/workflows/ci.yml/badge.svg)](https://github.com/arcasilesgroup/copilotline/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/arcasilesgroup/copilotline/actions/workflows/codeql.yml/badge.svg)](https://github.com/arcasilesgroup/copilotline/actions/workflows/codeql.yml)
 [![Security](https://github.com/arcasilesgroup/copilotline/actions/workflows/security.yml/badge.svg)](https://github.com/arcasilesgroup/copilotline/actions/workflows/security.yml)
@@ -44,9 +44,13 @@ Two steps: install the package, then wire it into GitHub Copilot CLI.
 ### npm (global)
 
 ```bash
-npm install -g @arcasilesgroup/copilotline
+npm install -g @arcasiles/copilotline
 copilotline install
 ```
+
+> **Already installed as `@arcasilesgroup/copilotline`?** The package moved. Run
+> `npm uninstall -g @arcasilesgroup/copilotline && npm install -g @arcasiles/copilotline`.
+> The binary name and your `~/.copilot/settings.json` hook are unaffected.
 
 The first `copilotline install` runs an interactive account picker
 (**"Choose quota account"**) so you can pick which GitHub Copilot account's
@@ -59,7 +63,7 @@ later.
 Check your setup without installing globally:
 
 ```bash
-npx @arcasilesgroup/copilotline doctor
+npx @arcasiles/copilotline doctor
 ```
 
 ### macOS or Linux release binary
@@ -85,7 +89,7 @@ COPILOTLINE_NO_WIRE=1 bash scripts/install.sh
 Use npm on Windows:
 
 ```powershell
-npm install -g @arcasilesgroup/copilotline
+npm install -g @arcasiles/copilotline
 copilotline install
 ```
 

@@ -17,6 +17,54 @@ pipeline mirrors the hardened `arcasilesgroup/ai-engineering` release pattern.
 | No concurrent releases | `concurrency` group keyed on the tag |
 | Gated publish | the `npm` GitHub Environment carries deployment protection rules |
 
+## Moving from `@arcasilesgroup/copilotline`
+
+Public Arcasiles packages live on npmjs.com under the `@arcasiles` scope;
+`@arcasilesgroup` is reserved for private packages on GitHub Packages. The
+package was therefore renamed from `@arcasilesgroup/copilotline` to
+`@arcasiles/copilotline`. The binary, the GitHub repository, and the release
+tags are unchanged — only the npm name moved.
+
+One-time, in order:
+
+1. **Publish the first version of the new name** from a machine with an
+   interactive login. npm refuses to attach a trusted publisher to a package
+   that does not exist yet, so this one publish cannot come from CI:
+
+   ```bash
+   npm login            # browser + 2FA; no token persisted to disk
+   npm publish --access public
+   ```
+
+2. **Configure the trusted publisher** for `@arcasiles/copilotline` within 2
+   days, at `https://www.npmjs.com/package/@arcasiles/copilotline/access`:
+   GitHub Actions, organization/user `arcasilesgroup`, repository
+   `copilotline`, workflow filename `release.yml`, environment `npm`.
+
+3. **Run the release workflow** (*Cutting a release* below) so the next
+   version ships through OIDC with provenance, proving the trusted publisher
+   works.
+
+4. **Require 2FA for publishes** on the new package:
+
+   ```bash
+   npm access set mfa=publish @arcasiles/copilotline
+   ```
+
+5. **Deprecate the old name** so existing installs get a pointer to the new
+   one instead of silently drifting:
+
+   ```bash
+   npm deprecate @arcasilesgroup/copilotline "Moved to @arcasiles/copilotline: npm uninstall -g @arcasilesgroup/copilotline && npm install -g @arcasiles/copilotline"
+   ```
+
+Switching an existing install:
+
+```bash
+npm uninstall -g @arcasilesgroup/copilotline
+npm install -g @arcasiles/copilotline
+```
+
 ## One-time setup
 
 ### 1. Bootstrap the package (first publish only)
@@ -32,12 +80,12 @@ bun run build        # produce dist/cli.js
 npm publish --access public
 ```
 
-This creates `@arcasilesgroup/copilotline` on npm. Every release afterwards is
+This creates `@arcasiles/copilotline` on npm. Every release afterwards is
 fully automated and tokenless.
 
 ### 2. Configure the trusted publisher on npmjs.com
 
-1. Open `https://www.npmjs.com/package/@arcasilesgroup/copilotline/access`.
+1. Open `https://www.npmjs.com/package/@arcasiles/copilotline/access`.
 2. Under **Trusted Publisher**, choose **GitHub Actions** and set:
    - Organization / user: `arcasilesgroup`
    - Repository: `copilotline`
@@ -73,7 +121,7 @@ tag (e.g. `v0.2.0`) to re-run a release without re-cutting the GitHub Release.
 ## Verifying a published release
 
 ```bash
-npm view @arcasilesgroup/copilotline version
-npm view @arcasilesgroup/copilotline dist.attestations   # provenance present
+npm view @arcasiles/copilotline version
+npm view @arcasiles/copilotline dist.attestations   # provenance present
 gh attestation verify copilotline-linux-x64 --repo arcasilesgroup/copilotline
 ```

@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
 ### Changed
 
+- **The npm package moved to `@arcasiles/copilotline`.** Public Arcasiles
+  packages are published on npmjs.com under the `@arcasiles` scope;
+  `@arcasilesgroup` is reserved for private packages on GitHub Packages, and a
+  project that routes `@arcasilesgroup` to GitHub Packages cannot install
+  npmjs-only packages from that scope. To switch an existing install:
+
+  ```bash
+  npm uninstall -g @arcasilesgroup/copilotline
+  npm install -g @arcasiles/copilotline
+  ```
+
+  The binary (`copilotline`), the CLI surface, the configuration, and the
+  GitHub release assets are unchanged: only the package name moved, so an
+  existing `~/.copilot/settings.json` statusline hook keeps working. The old
+  name is deprecated on npm and points here. Maintainer steps for the move are
+  in `docs/RELEASING.md`.
 - Official billing refresh can now target a configured billing owner instead of always assuming the active Copilot login. `billing.owner` / `billing.ownerType` config (plus `COPILOTLINE_BILLING_OWNER` / `COPILOTLINE_BILLING_OWNER_TYPE`) let organization-billed seats query the current `/settings/billing/ai_credit/usage` and `/premium_request/usage` routes, and the billing cache is keyed by billing owner so personal and org lookups never collide.
 
 ### Fixed
