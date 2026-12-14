@@ -32,9 +32,14 @@ One-time, in order:
    that does not exist yet, so this one publish cannot come from CI:
 
    ```bash
-   npm login            # browser + 2FA; no token persisted to disk
+   npm login            # browser + 2FA; writes an auth token to ~/.npmrc
    npm publish --access public
+   npm logout           # drop the token from ~/.npmrc once the publish is done
    ```
+
+   `npm login` persists a registry token in `~/.npmrc`. If you skip
+   `npm logout`, delete the `//registry.npmjs.org/:_authToken=` line yourself —
+   a stale token on disk is exactly what trusted publishing exists to retire.
 
 2. **Configure the trusted publisher** for `@arcasiles/copilotline` within 2
    days, at `https://www.npmjs.com/package/@arcasiles/copilotline/access`:
@@ -75,13 +80,15 @@ machine using an interactive login — **not** a stored token:
 
 ```bash
 cd copilotline
-npm login            # browser + 2FA; no token persisted to disk
+npm login            # browser + 2FA; writes an auth token to ~/.npmrc
 bun run build        # produce dist/cli.js
 npm publish --access public
+npm logout           # drop the token from ~/.npmrc once the publish is done
 ```
 
-This creates `@arcasiles/copilotline` on npm. Every release afterwards is
-fully automated and tokenless.
+This creates `@arcasiles/copilotline` on npm. `npm login` persists a token in
+`~/.npmrc`; `npm logout` (or deleting the `//registry.npmjs.org/:_authToken=`
+line) removes it. Every release afterwards is fully automated and tokenless.
 
 ### 2. Configure the trusted publisher on npmjs.com
 
