@@ -11,7 +11,7 @@
 line for the GitHub Copilot CLI (reads Copilot session JSON on stdin; fetches &
 caches usage quota; manages account selection; installs itself into
 `~/.copilot/settings.json`). Hexagonal architecture, zero runtime dependencies,
-npm `@arcasilesgroup/copilotline`, Node ≥ 18.
+npm `@arcasiles/copilotline`, Node ≥ 18.
 
 ---
 

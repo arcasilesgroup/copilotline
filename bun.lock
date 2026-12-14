@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@arcasilesgroup/copilotline",
+      "name": "@arcasiles/copilotline",
       "devDependencies": {
         "@types/bun": "^1.3.13",
         "@types/node": "^26.1.0",
