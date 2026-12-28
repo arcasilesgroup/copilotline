@@ -2,7 +2,7 @@ name: Governance
 
 # Project-quality gates beyond tests and security scanning. Inspired by the
 # arcasilesgroup/ai-engineering CI: conventional-commit hygiene, the
-# Anti-Suppression rule (CLAUDE.md §13.2), a CHANGELOG floor, and a
+# Anti-Suppression rule (AGENTS.md), a CHANGELOG floor, and a
 # workflow-policy guard that prevents the supply-chain hardening from
 # regressing. All jobs are read-only and SHA-pinned.
 
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
-      - name: Scan source for suppression markers (CLAUDE.md §13.2)
+      - name: Scan source for suppression markers
         run: |
           # Quality-gate suppressions are forbidden: refactor or risk-accept.
           # The marker literals below are written with a trailing character

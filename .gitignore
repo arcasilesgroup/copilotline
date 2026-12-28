@@ -14,6 +14,12 @@ usage-cache.json
 !docs/fixtures/usage-cache.json
 usage-refresh.marker
 
-# Python bytecode (ai-engineering toolkit)
+# Local files left in existing checkouts by the removed agent hooks; they can
+# hold machine paths, so they must never reach this public repository.
 __pycache__/
 *.pyc
+.ai-engineering/runtime/
+.ai-engineering/cache/
+.ai-engineering/runs/
+.ai-engineering/state/*
+!.ai-engineering/state/specs/
