@@ -69,7 +69,7 @@ pull request per ecosystem, both labelled `dependencies`:
 Bumps are grouped into one pull request per ecosystem and follow the
 repository's normal branch protection. Vulnerability scanning is separate from
 this cadence: `bun audit`, the OSV scan, and secret scanning run on every pull
-request and push, and again on the weekly Security cron. Dependabot is the
+request and pushes to `main`, and again on the weekly Security cron. Dependabot is the
 single mechanism for updates; there is no separate scheduled update workflow.
 
 ## Pull request checklist
