@@ -55,6 +55,23 @@ copilotline doctor
 copilotline uninstall
 ```
 
+## Dependency updates
+
+Dependabot keeps this project's dependencies current. Every Monday it opens one
+pull request per ecosystem, both labelled `dependencies`:
+
+- **bun**: updates `package.json` and regenerates `bun.lock` in the same pull
+  request, so `bun install --frozen-lockfile` stays green. Dependabot reads
+  Bun's text-based `bun.lock` (Bun 1.1.39 and newer); the legacy binary
+  `bun.lockb` is not supported.
+- **github-actions**: bumps the commit-SHA-pinned actions the workflows use.
+
+Bumps are grouped into one pull request per ecosystem and follow the
+repository's normal branch protection. Vulnerability scanning is separate from
+this cadence: `bun audit`, the OSV scan, and secret scanning run on every pull
+request and push, and again on the weekly Security cron. Dependabot is the
+single mechanism for updates; there is no separate scheduled update workflow.
+
 ## Pull request checklist
 
 Before opening a PR:

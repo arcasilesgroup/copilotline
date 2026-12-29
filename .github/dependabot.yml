@@ -1,18 +1,32 @@
 version: 2
 updates:
-  # ROOT npm ecosystem intentionally NOT managed by Dependabot (ARC-304).
+  # Dependabot updates both ecosystems below every Monday.
   #
-  # This repo uses bun + `bun.lock`. Dependabot's npm updater bumps
-  # `package.json` but cannot regenerate `bun.lock` (bun's lockfile is
-  # unsupported), so every root npm PR left the lockfile stale and CI
-  # (`bun install --frozen-lockfile` in ci.yml + security.yml) failed with
-  # "lockfile had changes, but lockfile is frozen".
-  #
-  # Root dependency freshness is now handled natively by
-  # .github/workflows/deps-bun-update.yml, which runs `bun update`,
-  # regenerates `bun.lock` in the SAME commit as the manifest bumps, and opens
-  # its own PR (green under --frozen-lockfile). CVE detection is unchanged:
-  # `bun audit` + OSV scan run on every PR/push and on the weekly Security cron.
+  # The `bun` ecosystem used to be handled by a custom scheduled workflow
+  # because Dependabot could not rewrite `bun.lock`. Dependabot now supports
+  # Bun's text-based `bun.lock` (Bun 1.1.39 and newer), so the custom workflow
+  # is retired and Dependabot's native `bun` support takes over. That workflow
+  # needed a GitHub App key that was never added, so it failed on every run.
+  # Security scanning is unchanged: `bun audit` and OSV run on every PR/push
+  # and on the weekly Security cron.
+
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    # Group all bun bumps into a single weekly PR so the backlog stays
+    # drainable and `bun.lock` is regenerated once per PR.
+    groups:
+      bun:
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
